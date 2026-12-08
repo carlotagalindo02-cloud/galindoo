@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Disseny, creacions i projectes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400;600;800&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo/LOGO_2.png">
+<link rel="apple-touch-icon" href="logo/LOGO_2.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a href="#inici" class="logo-link" aria-label="Gal!ndo, inici"><img src="logo/LOGO_1.png" alt="GAL!NDO" class="logo"></a>
+  <a class="btn" href="#sobre">La marca</a>
+  <a class="btn" href="#serveis">Veure serveis</a>
+  <a class="btn" href="#contacte">Escriu-me</a>
+  <button type="button" class="btn" id="obre-compra" aria-haspopup="dialog">Botiga</button>
+</header>
+
+<main id="track">
+<div class="hero" id="inici">
+  <h1>Disseny gràfic, <br>creacions personalitzades <br>i petits projectes creatius.</h1>
+</div>
+
+<section id="sobre">
+  <div class="about">
+    <h2>Crear i cuidar els detalls.</h2>
+    <div>
+      <p>Gal!ndo neix de la voluntat de donar valor a les coses petites, com una tassa feta a mà, una carta escrita amb tranquil·litat o un detall que converteix un dia qualsevol en un record.</p>
+      <p>Apostem per una manera de crear més pausada i propera, on cada peça té una història <br>i cada detall importa.</p>
+    </div>
+  </div>
+</section>
+
+<section id="serveis">
+  <h2>Què faig?</h2>
+  <div class="grid">
+
+    <article class="card">
+      <h3>Làmines de cotó personalitzades</h3>
+      <p>Les teves fotos, calendaris i il·lustracions impreses sobre tela. Una peça suau i càlida per a la paret.</p>
+    </article>
+
+    <article class="card">
+      <h3>Regals personalitzats</h3>
+      <p>Peces úniques pensades per a una persona concreta: ceràmica, quadres amb fotografia, àlbums i detalls fets a mida.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-heading">
+        <h3>Kits creatius</h3>
+        <span class="price">10 €</span>
+      </div>
+      <p>Tot el que necessites per crear a casa: materials i una guia pas a pas per descobrir, experimentar i gaudir del procés creatiu.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-heading">
+        <h3>Snail Mail</h3>
+        <span class="price">10 €</span>
+      </div>
+      <p>Petites experiències creatives que arriben directament a la bústia: cartes, propostes per experimentar, reptes creatius i materials per deixar volar la imaginació.</p>
+    </article>
+
+    <article class="card">
+      <h3>Disseny gràfic</h3>
+      <p>Disseny original amb personalitat pròpia: calendaris, cartells, estampats i encàrrecs fets a mida.</p>
+    </article>
+
+    <article class="card">
+      <h3>Comunicació visual</h3>
+      <p>Donem forma al que vols explicar: xarxes socials, materials impresos i fotografia amb un estil coherent.</p>
+    </article>
+
+    <article class="card">
+      <h3>Identitat visual</h3>
+      <p>Logotip, colors, tipografia i elements de marca per a projectes petits que volen tenir un univers propi. Inclou manual d'identitat, mockups i aplicacions.</p>
+    </article>
+
+  </div>
+</section>
+
+<section id="contacte" class="contact">
+  <h2>Tens una idea?</h2>
+  <p>Explica'm què busques i en parlem. Cada encàrrec és diferent i es crea a mida, excepte els kits creatius i el Snail Mail, que pots comprar directament.</p>
+  <a class="btn" href="mailto:carlotagalindo02@gmail.com">Escriu-me</a>
+</section>
+</main>
+
+<footer>
+  <a href="#inici" class="logo-link" aria-label="Gal!ndo, inici"><img src="logo/LOGO_2.png" alt="GAL!NDO" class="logo"></a>
+  <span>Temps, cura i petits detalls. © <span id="any"></span></span>
+</footer>
+
+<dialog id="compra" aria-labelledby="compra-titol">
+  <div class="compra-cap">
+    <h2 id="compra-titol">Què vols comprar?</h2>
+    <button type="button" class="tanca" id="tanca-compra" aria-label="Tanca">×</button>
+  </div>
+  <ul class="compra-llista">
+    <li>
+      <div>
+        <h3>Kits creatius</h3>
+        <p>Materials i guia pas a pas per crear a casa.</p>
+      </div>
+      <span class="price">10 €</span>
+      <a class="btn fill" href="https://EL-TEU-ENLLAC-DE-PAGAMENT-KIT" target="_blank" rel="noopener">Comprar</a>
+    </li>
+    <li>
+      <div>
+        <h3>Snail Mail</h3>
+        <p>Cartes i reptes creatius directes a la bústia.</p>
+      </div>
+      <span class="price">10 €</span>
+      <a class="btn fill" href="https://EL-TEU-ENLLAC-DE-PAGAMENT-SNAIL-MAIL" target="_blank" rel="noopener">Comprar</a>
+    </li>
+  </ul>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

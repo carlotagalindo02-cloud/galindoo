@@ -1,0 +1,505 @@
+/* ========================================
+   1. VARIABLES I CONFIGURACIÓ GENERAL
+======================================== */
+
+:root {
+  --bg: #F0EDE4;
+  --ink: #974315;
+  --blue: #788990;
+  --card: #e8e3d6;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #2a2320;
+    --ink: #e4a47a;
+    --blue: #9db0b8;
+    --card: #362d29;
+  }
+}
+
+/* Colors de la capçalera i de la barra de desplaçament segons la zona */
+body {
+  --h-bg: var(--bg);
+  --h-fg: var(--ink);
+  --sb: var(--blue);
+}
+
+/* La capçalera i els botons es queden marrons; només el de la secció activa canvia */
+body[data-zona="sobre"] {
+  --sb: var(--ink); /* barra marró a "La marca" */
+}
+
+body[data-zona="contacte"] {
+  --sb: var(--bg);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden; /* el desplaçament es fa dins de #track */
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Zalando Sans", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   2. LOGOTIP
+======================================== */
+
+.logo {
+  display: inline-block;
+  height: 35px;
+  width: auto;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+
+/* ========================================
+   3. CAPÇALERA
+======================================== */
+
+header {
+  flex: none;
+  z-index: 100;
+  background: var(--h-bg);
+  transition: background .3s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px clamp(20px, 5vw, 64px);
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+header::-webkit-scrollbar { display: none; }
+
+header .logo {
+  height: 42px;
+}
+
+.logo-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+header .logo-link {
+  margin-right: auto;
+}
+
+header a.btn {
+  font-size: .95rem;
+  flex-shrink: 0;
+}
+
+/* Botons de la capçalera */
+header .btn {
+  border-color: var(--h-fg);
+  color: var(--h-fg);
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+/* Secció activa: marró més suau */
+header .btn.actiu {
+  --suau: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  background: var(--suau);
+  border-color: var(--suau);
+  color: var(--bg);
+}
+
+/* "Botiga" marcat mentre la finestra és oberta (no depèn del JS) */
+body:has(#compra[open]) #obre-compra {
+  --suau: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  background: var(--suau);
+  border-color: var(--suau);
+  color: var(--bg);
+}
+
+/* Hover: marró ple */
+@media (hover: hover) {
+  header .btn:hover,
+  header .btn.actiu:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+}
+
+/* ========================================
+   4. BOTONS
+======================================== */
+
+.btn {
+  display: inline-block;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 10px 22px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+}
+
+button.btn {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.55;
+}
+
+.btn.fill {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+dialog .btn.fill:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+
+/* ========================================
+   5. PISTA HORITZONTAL
+======================================== */
+
+#track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb) transparent;
+}
+
+#track > * {
+  flex: none;
+  overflow-y: auto; /* si en pantalles baixes no hi cap, es pot desplaçar dins del panell */
+}
+
+
+/* ========================================
+   6. HERO / PORTADA
+======================================== */
+
+.hero {
+  position: relative;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(32px, 6vw, 80px) clamp(20px, 5vw, 64px);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .10;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23788990' stroke-width='3.5' stroke-linecap='round'><rect x='54' y='6' width='12' height='36' rx='6'/><rect x='54' y='78' width='12' height='36' rx='6'/><rect x='6' y='54' width='36' height='12' rx='6'/><rect x='78' y='54' width='12' height='12' rx='6'/><circle cx='60' cy='60' r='7' stroke-width='1.5'/></svg>");
+  background-size: 120px;
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+  max-width: 1100px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 7vw, 5.2rem);
+  line-height: 1;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  max-width: 14em;
+}
+
+
+/* ========================================
+   7. SECCIONS I TÍTOLS
+======================================== */
+
+section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 64px) clamp(20px, 5vw, 64px);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin: 0 0 28px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+
+/* ========================================
+   8. SERVEIS: TARGETES EN FILA
+======================================== */
+
+#serveis {
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(22px, 3.5vw, 48px);
+  padding-left: clamp(16px, 3.5vw, 48px);
+}
+
+#serveis > h2 {
+  flex: none;
+  width: min(7.5em, 70vw);
+  margin: 0;
+  line-height: 1.05;
+}
+
+/* Dues files, que flueixen en horitzontal, amb la segona fila desplaçada */
+.grid {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: 280px;
+  align-items: stretch;
+  gap: 20px;
+  padding-right: 80px;
+}
+
+.card:nth-child(even) {
+  transform: translateX(80px);
+}
+
+.card {
+  background: var(--card);
+  border-radius: 28px 28px 28px 8px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card:nth-child(even) { border-radius: 28px 8px 28px 28px; }
+
+.card h3 { margin: 6px 0 0; font-size: 1.3rem; }
+.card p  { margin: 0; }
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+}
+
+.card-heading h3 { margin: 6px 0 0; }
+
+.card-heading .price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+
+/* Finestra de compra */
+
+button.btn {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+header button.btn {
+  font-size: .95rem;
+  flex-shrink: 0;
+}
+
+dialog {
+  width: min(520px, calc(100vw - 32px));
+  border: 0;
+  outline: none;
+  border-radius: 28px 28px 28px 8px;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, .45);
+}
+
+.compra-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.compra-cap h2 { margin: 0; font-size: 1.6rem; }
+
+.tanca {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.compra-llista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.compra-llista li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px 18px;
+}
+
+.compra-llista h3 { margin: 0; font-size: 1.15rem; }
+.compra-llista p  { margin: 2px 0 0; font-size: .9rem; }
+.compra-llista .price { font-size: 1.3rem; font-weight: 800; white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .compra-llista li { grid-template-columns: 1fr auto; }
+  .compra-llista li .btn { grid-column: 1 / -1; text-align: center; }
+}
+
+
+/* ========================================
+   9. SOBRE NOSALTRES
+======================================== */
+
+#sobre {
+  width: 100vw;
+  background: var(--blue);
+  color: var(--bg);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about h2 { margin: 0; line-height: 1.05; }
+.about p  { font-size: 1.15rem; margin: 0 0 16px; }
+
+
+/* ========================================
+   10. CONTACTE
+======================================== */
+
+.contact {
+  width: 100vw;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 30em) 1fr;
+  column-gap: 48px;
+  align-content: center;
+  align-items: start;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.contact h2 { grid-column: 1; margin: 0; line-height: 1.05; }
+.contact p  { grid-column: 2; margin: 0; }
+
+.contact .btn {
+  grid-column: 3;
+  justify-self: end;
+  border-color: var(--bg);
+  color: var(--bg);
+}
+
+.contact .btn:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+
+/* ========================================
+   11. PEU DE PÀGINA
+======================================== */
+
+footer {
+  flex: none;
+  padding: 14px clamp(20px, 5vw, 64px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: .9rem;
+}
+
+
+/* ========================================
+   12. RESPONSIVE
+======================================== */
+
+@media (max-width: 720px) {
+  header { gap: 10px; padding: 12px 20px; }
+  header .logo { height: 34px; margin-right: 8px; }
+  header a.btn { padding: 8px 16px; font-size: .85rem; }
+
+  .about { grid-template-columns: 1fr; gap: 20px; }
+
+  .grid { grid-auto-columns: 260px; padding-right: 50px; }
+  .card:nth-child(even) { transform: translateX(50px); }
+
+  .contact { grid-template-columns: 1fr; gap: 20px; }
+  .contact h2, .contact p, .contact .btn {
+    grid-column: 1;
+    justify-self: start;
+  }
+}
+
+
+/* ========================================
+   13. MODE FOSC
+======================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #sobre { background: #3e4a50; color: #f0ede4; }
+  :root:not([data-theme="light"]) .contact { background: #4a2c1c; color: #f0ede4; }
+}
