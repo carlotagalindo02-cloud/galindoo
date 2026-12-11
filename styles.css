@@ -22,16 +22,14 @@
   }
 }
 
-/* Colors de la capçalera i de la barra de desplaçament segons la zona */
 body {
   --h-bg: var(--bg);
   --h-fg: var(--ink);
   --sb: var(--blue);
 }
 
-/* La capçalera i els botons es queden marrons; només el de la secció activa canvia */
 body[data-zona="sobre"] {
-  --sb: var(--ink); /* barra marró a "La marca" */
+  --sb: var(--ink);
 }
 
 body[data-zona="contacte"] {
@@ -42,7 +40,7 @@ body[data-zona="contacte"] {
 
 html, body {
   height: 100%;
-  overflow: hidden; /* el desplaçament es fa dins de #track */
+  overflow: hidden;
 }
 
 body {
@@ -116,14 +114,12 @@ header a.btn {
   flex-shrink: 0;
 }
 
-/* Botons de la capçalera */
 header .btn {
   border-color: var(--h-fg);
   color: var(--h-fg);
   transition: background .25s ease, color .25s ease, border-color .25s ease;
 }
 
-/* Secció activa: marró més suau */
 header .btn.actiu {
   --suau: color-mix(in srgb, var(--ink) 55%, var(--bg));
   background: var(--suau);
@@ -131,15 +127,6 @@ header .btn.actiu {
   color: var(--bg);
 }
 
-/* "Botiga" marcat mentre la finestra és oberta (no depèn del JS) */
-body:has(#compra[open]) #obre-compra {
-  --suau: color-mix(in srgb, var(--ink) 55%, var(--bg));
-  background: var(--suau);
-  border-color: var(--suau);
-  color: var(--bg);
-}
-
-/* Hover: marró ple */
 @media (hover: hover) {
   header .btn:hover,
   header .btn.actiu:hover {
@@ -148,6 +135,73 @@ body:has(#compra[open]) #obre-compra {
     color: var(--bg);
   }
 }
+
+
+/* ========================================
+   MENÚ I BOTÓ HAMBURGUESA
+======================================== */
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background: var(--ink);
+  margin: 6px 0;
+}
+
+@media (max-width: 768px) {
+  header {
+    position: relative;
+    overflow: visible;
+    z-index: 200;
+  }
+
+  .menu-toggle {
+    display: block;
+    z-index: 202;
+  }
+
+  .menu {
+    display: none;
+    position: fixed;
+    top: 66px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: var(--bg);
+    border-bottom: 2px solid var(--ink);
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    z-index: 201;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .menu .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 
 /* ========================================
    4. BOTONS
@@ -181,11 +235,6 @@ button.btn {
   color: var(--bg);
 }
 
-dialog .btn.fill:hover {
-  background: transparent;
-  color: var(--ink);
-}
-
 
 /* ========================================
    5. PISTA HORITZONTAL
@@ -206,7 +255,7 @@ dialog .btn.fill:hover {
 
 #track > * {
   flex: none;
-  overflow-y: auto; /* si en pantalles baixes no hi cap, es pot desplaçar dins del panell */
+  overflow-y: auto;
 }
 
 
@@ -221,16 +270,17 @@ dialog .btn.fill:hover {
   flex-direction: column;
   justify-content: center;
   padding: clamp(32px, 6vw, 80px) clamp(20px, 5vw, 64px);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: .10;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23788990' stroke-width='3.5' stroke-linecap='round'><rect x='54' y='6' width='12' height='36' rx='6'/><rect x='54' y='78' width='12' height='36' rx='6'/><rect x='6' y='54' width='36' height='12' rx='6'/><rect x='78' y='54' width='12' height='12' rx='6'/><circle cx='60' cy='60' r='7' stroke-width='1.5'/></svg>");
-  background-size: 120px;
-  pointer-events: none;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--bg) 82%, transparent),
+      color-mix(in srgb, var(--bg) 45%, transparent)
+    ),
+    url("logo/LLETRES-04.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .hero > * {
@@ -268,39 +318,48 @@ h2 {
 
 
 /* ========================================
-   8. SERVEIS: TARGETES EN FILA
+   8. SERVEIS I BOTIGA (MATEIXA ALTURA)
 ======================================== */
 
-#serveis {
-  flex-direction: row;
-  align-items: center;
+#serveis,
+#botiga {
+  width: 100vw;
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(240px, 30vw, 460px) minmax(0, 1fr);
+  align-content: center;
+  align-items: stretch;
   gap: clamp(22px, 3.5vw, 48px);
-  padding-left: clamp(16px, 3.5vw, 48px);
 }
 
-#serveis > h2 {
-  flex: none;
-  width: min(7.5em, 70vw);
+#serveis > h2,
+#botiga > h2 {
+  align-self: start;
   margin: 0;
   line-height: 1.05;
+  text-align: left;
 }
 
-/* Dues files, que flueixen en horitzontal, amb la segona fila desplaçada */
-.grid {
+.grid,
+.shop {
+  min-width: 0;
   display: grid;
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: 280px;
   align-items: stretch;
-  gap: 20px;
-  padding-right: 80px;
+  gap: 24px;
 }
 
-.card:nth-child(even) {
-  transform: translateX(80px);
+.grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.shop {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .card {
+  flex: none;
+  width: 280px;
+  scroll-snap-align: start;
   background: var(--card);
   border-radius: 28px 28px 28px 8px;
   padding: 28px;
@@ -309,10 +368,26 @@ h2 {
   gap: 10px;
 }
 
-.card:nth-child(even) { border-radius: 28px 8px 28px 28px; }
+.card:nth-child(even) {
+  border-radius: 28px 8px 28px 28px;
+}
 
-.card h3 { margin: 6px 0 0; font-size: 1.3rem; }
-.card p  { margin: 0; }
+#serveis .card,
+#botiga .card {
+  width: 100%;
+  min-height: 280px;
+  padding: 34px;
+}
+
+.card h3 {
+  margin: 6px 0 0;
+  font-size: 1.3rem;
+}
+
+.card p {
+  margin: 0;
+}
+
 .card-heading {
   display: flex;
   justify-content: space-between;
@@ -321,7 +396,10 @@ h2 {
   width: 100%;
 }
 
-.card-heading h3 { margin: 6px 0 0; }
+.card-heading h3 {
+  margin: 6px 0 0;
+  font-size: 1.6rem;
+}
 
 .card-heading .price {
   font-size: 1.3rem;
@@ -330,78 +408,18 @@ h2 {
   flex-shrink: 0;
 }
 
-
-
-/* Finestra de compra */
-
-button.btn {
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+.shop .card p {
+  font-size: 1.1rem;
 }
 
-header button.btn {
-  font-size: .95rem;
-  flex-shrink: 0;
+.shop .card .btn {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
-dialog {
-  width: min(520px, calc(100vw - 32px));
-  border: 0;
-  outline: none;
-  border-radius: 28px 28px 28px 8px;
-  padding: 24px;
-  background: var(--bg);
+.shop .btn.fill:hover {
+  background: transparent;
   color: var(--ink);
-}
-
-dialog::backdrop {
-  background: rgba(0, 0, 0, .45);
-}
-
-.compra-cap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.compra-cap h2 { margin: 0; font-size: 1.6rem; }
-
-.tanca {
-  border: 0;
-  background: none;
-  color: inherit;
-  font-size: 2rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.compra-llista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
-}
-
-.compra-llista li {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 14px;
-  background: var(--card);
-  border-radius: 20px;
-  padding: 16px 18px;
-}
-
-.compra-llista h3 { margin: 0; font-size: 1.15rem; }
-.compra-llista p  { margin: 2px 0 0; font-size: .9rem; }
-.compra-llista .price { font-size: 1.3rem; font-weight: 800; white-space: nowrap; }
-
-@media (max-width: 480px) {
-  .compra-llista li { grid-template-columns: 1fr auto; }
-  .compra-llista li .btn { grid-column: 1 / -1; text-align: center; }
 }
 
 
@@ -422,8 +440,15 @@ dialog::backdrop {
   align-items: start;
 }
 
-.about h2 { margin: 0; line-height: 1.05; }
-.about p  { font-size: 1.15rem; margin: 0 0 16px; }
+.about h2 {
+  margin: 0;
+  line-height: 1.05;
+}
+
+.about p {
+  font-size: 1.15rem;
+  margin: 0 0 16px;
+}
 
 
 /* ========================================
@@ -441,8 +466,16 @@ dialog::backdrop {
   color: var(--bg);
 }
 
-.contact h2 { grid-column: 1; margin: 0; line-height: 1.05; }
-.contact p  { grid-column: 2; margin: 0; }
+.contact h2 {
+  grid-column: 1;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.contact p {
+  grid-column: 2;
+  margin: 0;
+}
 
 .contact .btn {
   grid-column: 3;
@@ -478,19 +511,103 @@ footer {
 ======================================== */
 
 @media (max-width: 720px) {
-  header { gap: 10px; padding: 12px 20px; }
-  header .logo { height: 34px; margin-right: 8px; }
-  header a.btn { padding: 8px 16px; font-size: .85rem; }
+  header {
+    gap: 10px;
+    padding: 12px 20px;
+  }
 
-  .about { grid-template-columns: 1fr; gap: 20px; }
+  header .logo {
+    height: 34px;
+    margin-right: 8px;
+  }
 
-  .grid { grid-auto-columns: 260px; padding-right: 50px; }
-  .card:nth-child(even) { transform: translateX(50px); }
+  header a.btn {
+    padding: 8px 16px;
+    font-size: .85rem;
+  }
 
-  .contact { grid-template-columns: 1fr; gap: 20px; }
-  .contact h2, .contact p, .contact .btn {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #serveis, #botiga {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 20px;
+  }
+
+  #botiga > h2 {
+    text-align: left;
+  }
+
+  .grid, .shop {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact h2,
+  .contact p,
+  .contact .btn {
     grid-column: 1;
     justify-self: start;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    line-height: 1.25;
+  }
+
+  #serveis,
+  #botiga {
+    width: 100vw;
+    height: 100%;
+    padding: 24px 24px;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 20px;
+    overflow-y: auto;
+  }
+
+  #serveis > h2,
+  #botiga > h2 {
+    font-size: 2.15rem;
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  #serveis .grid,
+  #botiga .shop {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  #serveis .card,
+  #botiga .card {
+    width: 100%;
+    min-height: 150px;
+    padding: 22px 24px;
+    gap: 8px;
+    border-radius: 26px;
+  }
+
+  #serveis .card h3,
+  #botiga .card h3 {
+    margin: 0;
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+
+  #serveis .card p,
+  #botiga .card p {
+    font-size: 1.12rem;
+    line-height: 1.48;
   }
 }
 
@@ -500,6 +617,13 @@ footer {
 ======================================== */
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) #sobre { background: #3e4a50; color: #f0ede4; }
-  :root:not([data-theme="light"]) .contact { background: #4a2c1c; color: #f0ede4; }
+  :root:not([data-theme="light"]) #sobre {
+    background: #3e4a50;
+    color: #f0ede4;
+  }
+
+  :root:not([data-theme="light"]) .contact {
+    background: #4a2c1c;
+    color: #f0ede4;
+  }
 }
