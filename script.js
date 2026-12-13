@@ -35,6 +35,7 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
 const zones = [
   ['inici', document.getElementById('inici')],
   ['sobre', document.getElementById('sobre')],
+  ['galeria', document.getElementById('galeria')],
   ['serveis', document.getElementById('serveis')],
   ['botiga', document.getElementById('botiga')],
   ['contacte', document.getElementById('contacte')],
@@ -88,5 +89,24 @@ if (menuToggle && menu) {
       menu.classList.remove('active');
       menuToggle.setAttribute('aria-expanded', 'false');
     });
+  });
+
+  const tancaMenu = () => {
+    menu.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  };
+
+  document.addEventListener('click', (e) => {
+    if (!menu.classList.contains('active')) return;
+    if (menu.contains(e.target) || menuToggle.contains(e.target)) return;
+    tancaMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') tancaMenu();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) tancaMenu();
   });
 }
